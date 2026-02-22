@@ -5,11 +5,14 @@ import (
 	"os"
 )
 
-func LoadTasks(filename string) (TaskList, error) {
+func loadTasks(filename string) (TaskList, error) {
 	var taskList TaskList
 
 	file, err := os.Open(filename)
 	if err != nil {
+		if os.IsNotExist(err) {
+			return TaskList{}, nil
+		}
 		return taskList, err
 	}
 	defer file.Close()
@@ -19,7 +22,7 @@ func LoadTasks(filename string) (TaskList, error) {
 	return taskList, err
 }
 
-func SaveTasks(filename string, taskList TaskList) error {
+func saveTasks(filename string, taskList TaskList) error {
 	file, err := os.Create(filename)
 	if err != nil {
 		return err
